@@ -385,6 +385,15 @@ fn user_workers_test(name: &str) -> Option<&'static Run> {
     Some(run)
 }
 
+/// Test that logging a string with a lone surrogate doesn't break reading the output.
+#[test]
+fn test_lone_surrogate_log_browser() {
+    let Some(run) = user_workers_test("lone_surrogate_log") else {
+        return;
+    };
+    run.assert_count("LONE_SURROGATE_\u{fffd}_MARKER_6C2W7", 1);
+}
+
 /// Test that console.log from a user-spawned dedicated worker is captured in browser mode.
 #[test]
 fn test_user_spawned_dedicated_worker_logs_browser() {

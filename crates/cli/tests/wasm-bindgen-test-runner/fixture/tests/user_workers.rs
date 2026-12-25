@@ -16,6 +16,12 @@ fn module_worker_options() -> WorkerOptions {
     options
 }
 
+/// Logs a string that is not valid UTF-16.
+#[wasm_bindgen_test]
+fn lone_surrogate_log() {
+    js_sys::eval(r#"console.log("LONE_SURROGATE_\ud800_MARKER_6C2W7")"#).unwrap();
+}
+
 /// Logs at every console level from a blob dedicated worker.
 #[wasm_bindgen_test]
 async fn dedicated_worker_logs() {

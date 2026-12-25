@@ -7,7 +7,15 @@
 
 ### Changed
 
+* `wasm-bindgen-test` now appends each output line in browsers instead of
+  rewriting the whole log, which made large suites run with `--nocapture` slow.
+  [#XXXX](https://github.com/wasm-bindgen/wasm-bindgen/pull/XXXX)
+
 ### Fixed
+
+* `wasm-bindgen-test-runner` no longer fails, or drops a failing test's console
+  output, when a headless browser test logs a string with a lone surrogate.
+  [#XXXX](https://github.com/wasm-bindgen/wasm-bindgen/pull/XXXX)
 
 ### Removed
 

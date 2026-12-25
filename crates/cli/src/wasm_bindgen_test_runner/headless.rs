@@ -706,6 +706,7 @@ impl Client {
             chunk: String,
             next_offset: usize,
         }
+        // WebDriver can't return lone surrogates, which logged JS strings may contain.
         let request = Request {
             script: format!(
                 "const el = document.querySelector({}); \
@@ -714,7 +715,8 @@ impl Client {
                  }} \
                  const text = el.textContent; \
                  const start = Math.min(arguments[0], text.length); \
-                 return {{ chunk: text.slice(start), next_offset: text.length }};",
+                 const chunk = text.slice(start).replace(/\\p{{Surrogate}}/gu, \"\\ufffd\"); \
+                 return {{ chunk, next_offset: text.length }};",
                 serde_json::to_string(selector)?
             ),
             args: vec![offset],

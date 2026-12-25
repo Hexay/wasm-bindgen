@@ -25,10 +25,8 @@ extern "C" {
     fn getElementById(this: &HTMLDocument, id: &str) -> Element;
 
     type Element;
-    #[wasm_bindgen(method, getter = textContent, structural)]
-    fn text_content(this: &Element) -> String;
-    #[wasm_bindgen(method, setter = textContent, structural)]
-    fn set_text_content(this: &Element, text: &str);
+    #[wasm_bindgen(method, structural)]
+    fn append(this: &Element, text: &str);
 
     type BrowserError;
     #[wasm_bindgen(method, getter, structural)]
@@ -43,18 +41,14 @@ impl Browser {
         // Append a newline to separate any existing content (e.g., "Loading Wasm module...")
         // from the test output. This matches the worker behavior and allows the headless
         // runner to stream output correctly.
-        let mut content = pre.text_content();
-        content.push('\n');
-        pre.set_text_content(&content);
+        pre.append("\n");
         Browser { pre }
     }
 }
 
 impl super::Formatter for Browser {
     fn writeln(&self, line: &str) {
-        let mut html = self.pre.text_content();
-        html.extend(line.chars().chain(Some('\n')));
-        self.pre.set_text_content(&html);
+        self.pre.append(&format!("{line}\n"));
     }
 
     fn stringify_error(&self, err: &JsValue) -> String {
